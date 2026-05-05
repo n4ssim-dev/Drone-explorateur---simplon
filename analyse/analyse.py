@@ -12,18 +12,6 @@ grille = [
 ]
 dronex, droney = 0, 0
 objectifx, objectify = 4, 4
-
-def afficher_grille():
-    for i in range(len(grille)):
-        ligne = ""
-        for j in range(len(grille[0])):
-            if i == dronex and j == droney:
-                ligne += "D "
-            elif i == objectifx and j == objectify:
-                ligne += "O "
-            else:
-                ligne += ". "
-        #print(ligne)
     
 def deplacer_objectif():
     global objectifx, objectify
@@ -36,7 +24,6 @@ def deplacer_objectif():
 
 def deplacer_drone():
     global dronex, droney, objectifx, objectify
-    # À COMPLÉTER : déplacer le drone vers l’objectif
     if (dronex, droney) != (objectifx, objectify):
         if dronex < objectifx:
             dronex += 1
@@ -50,10 +37,6 @@ def deplacer_drone():
         elif droney > objectify:
             droney -= 1
             return;
-        
-    if 0 <= dronex < len(grille) and 0 <= droney < len(grille[0]):
-        #afficher_grille()
-        time.sleep(0.5)
   
 def simulation(turn:int):
     global dronex, droney, objectifx, objectify
@@ -66,7 +49,6 @@ def simulation(turn:int):
         deplacer_objectif()
         deplacer_drone()
         turn_counter += 1
-        #afficher_grille()
     return turn_counter
 
 

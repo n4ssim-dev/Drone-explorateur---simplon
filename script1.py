@@ -24,14 +24,12 @@ directions = [
     (0, 1)
 ]
 
-# La fonction "afficher_grille" prend comme argument "x" et "y"
+# La fonction "afficher_grille" prend comme argument "x" et "y", qui sont les coordonnées du drone. 
+# Elle affiche la grille en remplaçant le point par "D" à la position du drone.
 def afficher_grille(x, y):
-    # une loop est déclaré
     for i in range(len(grille)):
         ligne = ""
-        # une nested loop est déclaré
         for j in range(len(grille[0])):
-            # un opérateur conditionnel check si i(co x) et j(co y)
             if i == x and j == y:
                 ligne += "D "
             else:
@@ -39,6 +37,8 @@ def afficher_grille(x, y):
         print(ligne)
     print()
 
+# La fonction "explorer" utilise une approche de recherche en largeur 
+# pour explorer la grille à partir du point de départ.
 def explorer():
     file = [(depart_x, depart_y)]
 
@@ -47,7 +47,7 @@ def explorer():
         afficher_grille(x, y)
 
         if (x, y) == (objectif_x, objectif_y):
-            print("Quel message afficher?")
+            print("Le drone a atteint l'objectif !")
             return True
 
         if (x, y) not in visites:
@@ -59,7 +59,7 @@ def explorer():
                     if grille[nx][ny] != "#":
                         file.append((nx, ny))
 
-    print("Quel message afficher?")
+    print("Le drone n'a pas atteint l'objectif.")
     return False
 
 explorer()
